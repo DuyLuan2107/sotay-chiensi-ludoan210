@@ -59,6 +59,9 @@
   }
 
   function getActiveShareUrl() {
+    if (location.protocol === "https:" && /\.pages\.dev$/i.test(location.hostname)) {
+      return `${location.origin}/`;
+    }
     if (isValidHttpUrl(D.meta.shareUrl)) return D.meta.shareUrl.trim();
     try {
       const saved = localStorage.getItem(QR_STORAGE_KEY) || "";
@@ -310,6 +313,7 @@
 
   async function scheduleAutoFullSync() {
     if (!IS_SECURE_SW || !navigator.onLine || !("caches" in window)) return;
+    if (isInAppBrowser()) return;
     if (state.downloadingAll) return;
     await refreshCachedSongs();
     if (state.cachedSongs.size >= D.songs.length) {
@@ -318,7 +322,7 @@
     }
     state.autoSyncRan = true;
     setTimeout(() => {
-      if (navigator.onLine && !state.downloadingAll && state.cachedSongs.size < D.songs.length) {
+      if (!isInAppBrowser() && navigator.onLine && !state.downloadingAll && state.cachedSongs.size < D.songs.length) {
         downloadAllSongs(true);
       }
     }, 800);
@@ -329,6 +333,14 @@
       updateOfflineBadge();
       return;
     }
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let swReloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && !swReloading) {
+        swReloading = true;
+        location.reload();
+      }
+    });
     navigator.serviceWorker
       .register("./sw.js")
       .then((reg) => {
