@@ -1,0 +1,57 @@
+HƯỚNG DẪN SỬ DỤNG, QUÉT MÃ QR & ĐƯA LÊN MẠNG MIỄN PHÍ
+SỔ TAY CHIẾN SĨ SỐ – LỮ ĐOÀN PHÒNG KHÔNG 210 – QUÂN KHU 1
+================================================================
+
+1. CHẠY OFFLINE TRỰC TIẾP TRÊN MÁY TÍNH TRƯNG BÀY (KHÔNG CẦN MẠNG)
+   - Giải nén (nếu đang là .zip) ra ổ đĩa máy tính.
+   - Nhấp đúp file:  index.html
+   - Bấm nút toàn màn hình góc trên bên phải (hoặc F11) để trưng bày.
+   - Ở chế độ toàn màn hình trên máy tính, nếu 90 giây không có người chạm
+     (và không đang phát nhạc), web sẽ tự quay về Trang bìa.
+
+2. CHẠY THỬ QUÉT MÃ QR BẰNG ĐIỆN THOẠI QUA WI-FI NỘI BỘ
+   - Đảm bảo máy tính và điện thoại kết nối CÙNG MỘT MẠNG WI-FI.
+   - Nhấp đúp file:  CHAY_TEST_QR_DIEN_THOAI.bat
+   - Trình duyệt mở trang MA_QR_TEST_WIFI.html -> lấy camera/Zalo quét mã.
+   - Nếu Windows hỏi Firewall: tích "Private networks" -> "Allow access".
+
+3. NÊN DÙNG VERCEL, CLOUDFLARE PAGES, GITHUB PAGES HAY GOOGLE DRIVE?
+   - KHUYÊN DÙNG (mở nhanh nhất, quét QR dùng được cả iPhone & Android):
+     * Vercel / Cloudflare Pages / GitHub Pages (miễn phí 0đ/tháng, HTTPS chuẩn).
+     * Chiến sĩ quét QR -> MỞ NGAY giao diện trong 1-2 giây (~3.4 MB lõi + ảnh + lịch 2027).
+     * Sau đó web TỰ ĐỘNG tải ngầm trọn bộ 15 bài hát (~24.3 MB) về bộ nhớ máy
+       (hiển thị thanh tiến độ xanh gọn ở trên cùng), KHÔNG cần bấm tải thêm.
+     * Android Chrome bấm "Lưu về máy / Cài app" -> 1 chạm ra màn hình chính.
+     * iPhone Safari bấm "Lưu về máy" -> làm theo 2 bước "Thêm vào MH chính"
+       (giúp iPhone giữ bền bộ nhớ offline 15 bài hát, không bị hệ thống tự dọn).
+     * Khi kiểm thử thực tế trên điện thoại thật: thử mở bằng cả Zalo và camera
+       mặc định, đợi thanh xanh hoàn tất 15/15 bài rồi bật chế độ máy bay nghe thử
+       bài 1 & bài 15 kể cả lúc khóa màn hình.
+   - CÁCH UP NHANH (Vercel hoặc Cloudflare Pages - có sẵn vercel.json & .nojekyll):
+     * Cách dễ nhất (kéo thả, 1 phút): vào Cloudflare Pages / Netlify Drop,
+       kéo thả nguyên thư mục SoTayChienSiSo_LuDoan210 lên.
+     * Hoặc đẩy thư mục lên GitHub -> kết nối Vercel (tự deploy mỗi khi cập nhật
+       nội dung).
+     * Hoặc dùng GitHub Pages: bật Settings -> Pages -> Deploy from main branch
+       (đã có sẵn file .nojekyll nên font/js/audio chạy ngay không bị lỗi).
+   - SAU KHI CÓ LINK HTTPS (vd: https://sotay210.vercel.app/):
+     * Mở file assets/js/data.js -> điền vào dòng: shareUrl: "https://..."
+     * Hoặc mở web -> bấm "Mã QR" -> dán link -> bấm "Tải ảnh QR" / "In tờ QR".
+
+   - NẾU ĐƠN VỊ MUỐN THÊM NÚT TẢI FILE NÉN (.ZIP) VỀ MÁY TÍNH:
+     * Nén thư mục này thành .zip, tải lên GitHub Releases hoặc Google Drive
+       (chế độ công khai). Dán link vào dòng offlineZipUrl trong assets/js/data.js
+       thì trong hộp "Lưu về máy" sẽ tự hiện nút "Tải gói cài đặt máy tính (.zip)".
+
+4. CẤU TRÚC THƯ MỤC & CHỈNH SỬA DỮ LIỆU
+   - index.html                : Trang chính (Desktop + Mobile PWA)
+   - assets/js/data.js         : TOÀN BỘ NỘI DUNG (tên đơn vị, logo, biểu trưng,
+                                 ngày lễ, lịch sử 210, Điều 6-13, 10 lời thề,
+                                 12 điều kỷ luật, chế độ, Thi đua 2027, an toàn,
+                                 15 bài hát, lịch 2027, 20 câu trắc nghiệm)
+   - assets/images/            : Toàn bộ ảnh đã tối ưu dung lượng (1.79 MB)
+   - assets/audio/             : 15 file nhạc thật của đơn vị đã nén chuẩn
+                                 AAC .m4a + faststart (24.26 MB)
+   - assets/fonts/             : Font tiếng Việt tự lưu cục bộ (472 KB)
+   - manifest.json, sw.js      : Cấu hình cài app & lưu offline (Service Worker)
+   - vercel.json, .nojekyll    : Cấu hình sẵn cho Vercel & GitHub Pages

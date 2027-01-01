@@ -1,0 +1,5 @@
+MA_QR_TEST_WIFI.html
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

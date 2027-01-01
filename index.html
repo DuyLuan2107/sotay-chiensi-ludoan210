@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sổ tay chiến sĩ số – Lữ đoàn Phòng không 210</title>
+  <meta name="description" content="Sổ tay chiến sĩ số Lữ đoàn Phòng không 210 – Quân khu 1: biểu trưng, ngày lễ, truyền thống, chức trách, 10 lời thề, 12 điều kỷ luật, lưu ý an toàn, 15 bài hát quy định, lịch 2027 và trắc nghiệm." />
+  <meta name="theme-color" content="#152742" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sổ tay 210" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="fs-md">
+  <div class="app-shell">
+    <!-- ==================== LEFT NAVY SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng sổ tay">
+      <button type="button" class="brand" id="brandHomeBtn" title="Về trang bìa">
+        <span class="brand-logo-wrap">
+          <img src="assets/images/logo-ludoan-210.png" alt="Logo Lữ đoàn Phòng không 210" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">Sổ tay chiến sĩ số</span>
+          <span class="brand-sub">Lữ đoàn Phòng không 210</span>
+        </span>
+      </button>
+
+      <div class="search-wrap">
+        <span class="search-ico" id="searchIconSlot"></span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Tìm (vd: 210, Đồng Lộc)"
+          autocomplete="off"
+          aria-label="Tìm kiếm nội dung"
+        />
+        <button type="button" class="search-clear" id="searchClear" aria-label="Xóa từ khóa"></button>
+        <div class="search-panel" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm"></div>
+      </div>
+
+      <nav class="side-nav" id="navList" aria-label="Các chuyên mục"></nav>
+
+      <div class="side-foot">
+        <button type="button" class="side-mini-player" id="miniPlayerBar" aria-label="Mở trình phát nhạc">
+          <span class="mini-play-btn" id="miniPlayBtn"></span>
+          <span class="mini-meta">
+            <span class="mini-kicker">Đang phát</span>
+            <span class="mini-title" id="miniPlayerTitle">Tiến quân ca</span>
+          </span>
+        </button>
+
+        <div class="side-status">
+          <span class="status-pill">
+            <span class="status-dot" id="offlineDot"></span>
+            <span id="offlineText">Sẵn sàng offline</span>
+          </span>
+          <span class="side-clock" id="sidebarClock"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-brand" id="mobileHomeBtn" aria-label="Về trang bìa">
+            <img src="assets/images/logo-ludoan-210.png" alt="Logo Lữ đoàn 210" />
+          </button>
+          <div class="topbar-title-wrap">
+            <span class="topbar-title" id="topbarTitle">Trang bìa &amp; Lời mở đầu</span>
+            <span class="topbar-sub desktop-only" id="topbarSub">Lữ đoàn Phòng không 210 – Quân khu 1</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="font-switch" role="group" aria-label="Chỉnh cỡ chữ">
+            <button type="button" class="font-opt" data-fs="fs-sm" title="Chữ nhỏ">A-</button>
+            <button type="button" class="font-opt active" data-fs="fs-md" title="Chữ vừa">A</button>
+            <button type="button" class="font-opt" data-fs="fs-lg" title="Chữ lớn">A+</button>
+          </div>
+          <button type="button" class="top-btn" id="openQrBtn" aria-label="Mở mã QR">
+            <span id="topQrIco"></span>
+            <span class="top-btn-label">Mã QR</span>
+          </button>
+          <button type="button" class="top-btn top-btn-accent" id="topInstallBtn" aria-label="Lưu về máy">
+            <span id="topInstallIco"></span>
+            <span class="top-btn-label" id="topInstallLabel">Lưu về máy</span>
+          </button>
+          <button type="button" class="top-btn desktop-only" id="fullscreenBtn" title="Chế độ trưng bày toàn màn hình (F11)" aria-label="Toàn màn hình">
+            <span id="topFsIco"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- In-app browser (Zalo / Facebook) helper banner -->
+      <div class="inapp-banner" id="inappBanner" role="alert">
+        <span class="inapp-text">
+          <strong>Đang mở trong Zalo / trình duyệt nhúng.</strong> Bấm dấu <strong>⋯</strong> góc trên phải chọn <strong>Mở bằng Safari / Chrome</strong> để cài app và lưu offline mượt nhất.
+        </span>
+        <button type="button" class="inapp-close" id="inappClose" aria-label="Ẩn thông báo"></button>
+      </div>
+
+      <!-- Automatic background full-offline sync progress strip -->
+      <div class="sync-bar" id="syncBar" role="status" aria-live="polite">
+        <div class="sync-bar-row">
+          <span class="sync-bar-text" id="syncBarText">Đang tự động lưu trọn bộ dữ liệu offline...</span>
+          <button type="button" class="sync-bar-close" id="syncBarClose" aria-label="Ẩn thanh đồng bộ"></button>
+        </div>
+        <div class="sync-bar-track"><div class="sync-bar-fill" id="syncBarFill"></div></div>
+      </div>
+
+      <!-- Mobile sticky audio mini-bar -->
+      <div class="mobile-mini-player" id="mobileMiniPlayer">
+        <button type="button" class="mm-play" id="mobileMiniPlayBtn" aria-label="Phát hoặc tạm dừng"></button>
+        <button type="button" class="mm-body" id="mobileMiniOpenBtn">
+          <span class="mm-title" id="mobileMiniTitle"></span>
+          <span class="mm-sub">Chạm để mở lời bài hát và trình phát</span>
+        </button>
+        <button type="button" class="mm-next" id="mobileMiniNextBtn" aria-label="Bài tiếp theo"></button>
+      </div>
+
+      <main class="workspace" id="contentScroll">
+        <div class="page-wrap" id="pageCard"></div>
+      </main>
+
+      <!-- Desktop pager bar -->
+      <footer class="pager-bar">
+        <button type="button" class="pager-btn" id="prevBtn"></button>
+        <div class="pager-center">
+          <span class="pager-count" id="pagerName">1 / 10</span>
+          <div class="pager-dots" id="pagerDots" role="tablist" aria-label="Chuyển mục nhanh"></div>
+        </div>
+        <button type="button" class="pager-btn" id="nextBtn"></button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM TAB BAR ==================== -->
+  <nav class="mobile-tabbar" id="mobileTabbar" aria-label="Điều hướng điện thoại"></nav>
+
+  <!-- ==================== MOBILE MORE DRAWER SHEET ==================== -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="moreSheet" role="dialog" aria-modal="true" aria-label="Toàn bộ mục lục và công cụ">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2>Mục lục &amp; công cụ</h2>
+      <button type="button" class="icon-close" id="sheetClose" aria-label="Đóng"></button>
+    </div>
+    <div class="sheet-search">
+      <input type="search" id="mobileSearchInput" placeholder="Tìm nhanh (vd: 210, Đồng Lộc, lời thề)" aria-label="Tìm kiếm trên điện thoại" />
+      <div class="sheet-search-results" id="mobileSearchResults"></div>
+    </div>
+    <div class="sheet-nav" id="sheetNav"></div>
+    <div class="sheet-tools">
+      <div class="sheet-font-row">
+        <span>Cỡ chữ đọc</span>
+        <div class="font-switch" role="group" aria-label="Cỡ chữ điện thoại">
+          <button type="button" class="font-opt" data-fs="fs-sm">Nhỏ</button>
+          <button type="button" class="font-opt active" data-fs="fs-md">Vừa</button>
+          <button type="button" class="font-opt" data-fs="fs-lg">Lớn</button>
+        </div>
+      </div>
+      <div class="sheet-btn-row">
+        <button type="button" class="btn btn-outline" id="sheetQrBtn"></button>
+        <button type="button" class="btn btn-primary" id="sheetInstallBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QR SHARE MODAL ==================== -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-label="Mã QR mở Sổ tay chiến sĩ số">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Mã QR mở trên điện thoại</h2>
+        <button type="button" class="icon-close" id="qrClose" aria-label="Đóng hộp mã QR"></button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-poster">
+          <div class="qr-poster-head">
+            <img src="assets/images/logo-ludoan-210.png" alt="Logo Lữ đoàn 210" />
+            <div>
+              <div class="qr-poster-title">Sổ tay chiến sĩ số</div>
+              <div class="qr-poster-sub">Lữ đoàn Phòng không 210 – Quân khu 1</div>
+            </div>
+          </div>
+          <div class="qr-svg-frame" id="qrSvgBox"></div>
+          <div class="qr-poster-url" id="qrUrlDisplay"></div>
+          <div class="qr-poster-note" id="qrPosterNote">Mở camera điện thoại hoặc Zalo quét mã để xem ngay trên máy cá nhân, không cần tải qua cửa hàng ứng dụng.</div>
+        </div>
+
+        <div class="qr-field">
+          <label for="qrUrlInput">Đường dẫn mã QR (dán link web HTTPS hoặc Wi-Fi nội bộ)</label>
+          <div class="qr-input-row">
+            <input type="url" id="qrUrlInput" placeholder="Ví dụ: https://ten-trang.vercel.app/" />
+            <button type="button" class="btn btn-outline btn-sm" id="qrCopyBtn">Sao chép</button>
+          </div>
+          <p class="qr-hint" id="qrHint"></p>
+        </div>
+
+        <div class="qr-btn-grid">
+          <button type="button" class="btn btn-primary" id="qrDownloadPngBtn"></button>
+          <button type="button" class="btn btn-outline" id="qrPrintBtn"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INSTALL / OFFLINE MODAL ==================== -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-label="Lưu sổ tay về máy">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Lưu Sổ tay về máy dùng offline</h2>
+        <button type="button" class="icon-close" id="installClose" aria-label="Đóng"></button>
+      </div>
+      <div class="modal-body" id="installModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PHOTO LIGHTBOX ==================== -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="icon-close lightbox-close" id="lightboxClose" aria-label="Đóng ảnh"></button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightboxImg" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script src="assets/js/qrcode.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

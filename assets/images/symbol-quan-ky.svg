@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <rect width="900" height="600" fill="#DA251D"/>
+  <text x="58" y="106" font-family="Arial Narrow, Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-weight="800" font-size="60" letter-spacing="1.5" fill="#FFEB00">QUYẾT THẮNG</text>
+  <polygon fill="#FFEB00" points="450,136 488.21,253.62 611.87,253.62 511.83,326.31 550.04,443.93 450,371.24 349.96,443.93 388.17,326.31 288.13,253.62 411.79,253.62"/>
+</svg>
