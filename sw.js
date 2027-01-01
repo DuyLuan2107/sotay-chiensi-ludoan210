@@ -1,7 +1,7 @@
 /* =====================================================================
    Service Worker — Sổ tay chiến sĩ số (Lữ đoàn Phòng không 210)
    Lưu trọn bộ lõi, font VN & toàn bộ ảnh ngay lần quét QR đầu tiên:
-   - CORE_CACHE (sotay210-core-v6): lõi giao diện, 14 font VN tự host,
+   - CORE_CACHE (sotay210-core-v7): lõi giao diện, 14 font VN tự host,
      logo, icon tròn nền trong, 2 cờ vector SVG, 7 ảnh biểu trưng/bảng gốc & 12 tờ lịch 2027
      (~3.4 MB) để 100% chữ & ảnh dùng offline ngay kể cả chưa từng mở mục.
    - MEDIA_CACHE (sotay210-media-v1): dự phòng cache động cho ảnh phát sinh.
@@ -9,7 +9,7 @@
      từng bài hoặc trọn bộ, hỗ trợ HTTP 206 Range tua mượt trên Safari iPhone).
    ===================================================================== */
 
-const CORE_CACHE = "sotay210-core-v6";
+const CORE_CACHE = "sotay210-core-v7";
 const MEDIA_CACHE = "sotay210-media-v1";
 const AUDIO_CACHE = "sotay210-audio-v1";
 

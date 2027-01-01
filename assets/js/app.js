@@ -169,7 +169,6 @@
     largeLyrics: false,
     cachedSongs: new Set(),
     downloadingAll: false,
-    userClearedAudio: false,
     syncBarDismissed: false,
     autoSyncRan: false,
     deferredInstallPrompt: null,
@@ -242,9 +241,8 @@
     $("#installClose").innerHTML = I.get("x", 18);
     $("#lightboxClose").innerHTML = I.get("x", 20);
     $("#sheetQrBtn").innerHTML = `${I.get("qr", 16)} Mã QR`;
-    $("#sheetInstallBtn").innerHTML = `${I.get("download", 16)} ${isStandalone() ? "Đã cài app" : "Cài app"}`;
-    const topInstallLbl = $("#topInstallLabel");
-    if (topInstallLbl && isStandalone()) topInstallLbl.textContent = "Đã cài app";
+    $("#sheetInstallBtn").innerHTML = `${I.get("download", 16)} Cài app`;
+    syncInstallButtonsVisibility();
     $("#qrDownloadPngBtn").innerHTML = `${I.get("download", 16)} Tải ảnh QR`;
     $("#qrPrintBtn").innerHTML = `${I.get("printer", 16)} In tờ QR`;
     $("#mobileMiniNextBtn").innerHTML = I.get("skipNext", 16);
@@ -300,9 +298,19 @@
     dom.syncBar.classList.add("visible");
   }
 
+  function syncInstallButtonsVisibility() {
+    const hideInstall = isStandalone() || !IS_HTTP;
+    const topBtn = $("#topInstallBtn");
+    const sheetBtn = $("#sheetInstallBtn");
+    const row = $(".sheet-btn-row");
+    if (topBtn) topBtn.style.display = hideInstall ? "none" : "";
+    if (sheetBtn) sheetBtn.style.display = hideInstall ? "none" : "";
+    if (row) row.classList.toggle("single-btn", hideInstall);
+  }
+
   async function scheduleAutoFullSync() {
     if (!IS_SECURE_SW || !navigator.onLine || !("caches" in window)) return;
-    if (state.userClearedAudio || state.downloadingAll) return;
+    if (state.downloadingAll) return;
     await refreshCachedSongs();
     if (state.cachedSongs.size >= D.songs.length) {
       updateOfflineBadge();
@@ -310,7 +318,7 @@
     }
     state.autoSyncRan = true;
     setTimeout(() => {
-      if (navigator.onLine && !state.userClearedAudio && !state.downloadingAll && state.cachedSongs.size < D.songs.length) {
+      if (navigator.onLine && !state.downloadingAll && state.cachedSongs.size < D.songs.length) {
         downloadAllSongs(true);
       }
     }, 800);
@@ -342,13 +350,16 @@
     window.addEventListener("online", () => {
       updateOfflineBadge();
       if (state.sectionId === "songs") updatePlayerUI();
-      if (!state.userClearedAudio) scheduleAutoFullSync();
+      scheduleAutoFullSync();
     });
     window.addEventListener("offline", () => {
       updateOfflineBadge();
       updateSyncBar(state.cachedSongs.size, D.songs.length, false);
       if (state.sectionId === "songs") updatePlayerUI();
     });
+    try {
+      window.matchMedia?.("(display-mode: standalone)").addEventListener?.("change", syncInstallButtonsVisibility);
+    } catch (_) {}
   }
 
   window.addEventListener("beforeinstallprompt", (e) => {
@@ -356,10 +367,12 @@
     state.deferredInstallPrompt = e;
     const lbl = $("#topInstallLabel");
     if (lbl) lbl.textContent = "Cài app";
+    syncInstallButtonsVisibility();
   });
 
   window.addEventListener("appinstalled", () => {
     state.deferredInstallPrompt = null;
+    syncInstallButtonsVisibility();
     showToast("Đã cài Sổ tay chiến sĩ số ra màn hình chính");
   });
 
@@ -374,7 +387,6 @@
       return;
     }
     if (!silent) {
-      state.userClearedAudio = false;
       state.syncBarDismissed = false;
     }
     state.downloadingAll = true;
@@ -391,7 +403,7 @@
     updateSyncBar(state.cachedSongs.size, D.songs.length, true);
     renderModalOfflineStatus();
     for (const s of D.songs) {
-      if (!navigator.onLine || state.userClearedAudio) break;
+      if (!navigator.onLine) break;
       const absUrl = new URL(s.audio, location.href).href;
       if (!(await cache.match(absUrl))) {
         try {
@@ -480,58 +492,41 @@
     await downloadAllSongs();
   }
 
-  async function clearSongsCache() {
-    if (!("caches" in window)) return;
-    state.userClearedAudio = true;
-    await caches.delete(AUDIO_CACHE);
-    state.cachedSongs.clear();
-    updateSyncBar(0, D.songs.length, false);
-    updateOfflineBadge();
-    updateSongsOfflineUI();
-    if (state.sectionId === "songs") updatePlayerUI();
-    showToast("Đã xóa bộ nhớ nhạc offline trên máy");
-  }
-
   function updateSongsOfflineUI(skipBtnReset = false) {
+    const barWrap = $("#songsOfflineBar");
     const info = $("#songsOfflineText");
     const dlBtn = $("#dlAllSongsBtn");
-    const clrBtn = $("#clrSongsBtn");
     const n = state.cachedSongs.size;
-    if (!IS_HTTP) {
-      if (info) info.textContent = "Đang mở bản offline trên máy tính: trọn bộ 15 bài nhạc của đơn vị sẵn sàng không cần mạng.";
-      if (dlBtn) dlBtn.style.display = "none";
-      if (clrBtn) clrBtn.style.display = "none";
-    } else if (!IS_SECURE_SW) {
-      if (info) info.textContent = "Đang phát qua Wi-Fi nội bộ (HTTP). Tính năng lưu offline 15 bài tự kích hoạt khi đưa lên HTTPS (Vercel / Cloudflare Pages).";
-      if (dlBtn) dlBtn.style.display = "none";
-      if (clrBtn) clrBtn.style.display = "none";
-    } else {
+    const allReady = !IS_HTTP || !IS_SECURE_SW || n >= D.songs.length;
+
+    if (barWrap) {
+      barWrap.style.display = allReady ? "none" : "flex";
+    }
+    if (!allReady) {
       if (info) {
-        info.textContent = n === D.songs.length
-          ? `Đã lưu đủ ${n}/${D.songs.length} bài hát của đơn vị. Nghe tốt khi tắt mạng.`
-          : `Đã lưu ${n}/${D.songs.length} bài hát trên máy (khoảng 24 MB cho trọn bộ 15 bài).`;
+        info.textContent = state.downloadingAll
+          ? `Đang tự động lưu offline (${n}/${D.songs.length} bài hát)...`
+          : `Còn ${D.songs.length - n} bài hát chưa lưu offline`;
       }
       if (dlBtn && !skipBtnReset) {
-        dlBtn.style.display = n === D.songs.length ? "none" : "inline-flex";
-        dlBtn.innerHTML = `${I.get("download", 14)} Tải ${D.songs.length - n} bài offline`;
+        dlBtn.style.display = state.downloadingAll ? "none" : "inline-flex";
+        dlBtn.innerHTML = `${I.get("download", 14)} Tải nốt ${D.songs.length - n} bài`;
       }
-      if (clrBtn) clrBtn.style.display = n > 0 ? "inline-flex" : "none";
     }
+
     $$(".song-row", dom.pageCard).forEach((row) => {
       const idx = Number(row.dataset.sidx);
       const s = D.songs[idx];
       const tag = $(".song-right-slot", row);
       if (!tag) return;
-      if (!IS_HTTP) {
-        tag.innerHTML = `<span class="song-saved">${I.get("check", 12)} Offline</span>`;
+      if (allReady) {
+        tag.innerHTML = `<span class="song-cat">${esc(s.category)}</span>`;
       } else if (state.cachedSongs.has(s.id)) {
-        tag.innerHTML = `<span class="song-dl-btn saved" title="Đã lưu offline">${I.get("check", 12)} Đã lưu</span>`;
-      } else if (IS_SECURE_SW) {
+        tag.innerHTML = `<span class="song-saved">${I.get("check", 12)} Đã lưu</span>`;
+      } else {
         tag.innerHTML = `<button type="button" class="song-dl-btn" data-dl-idx="${idx}" title="Lưu riêng bài này nghe offline">${I.get("download", 12)} Lưu</button>`;
         const b = $("[data-dl-idx]", tag);
         b.addEventListener("click", (e) => { e.stopPropagation(); downloadSingleSong(idx, b); });
-      } else {
-        tag.innerHTML = `<span class="song-cat">${esc(s.category)}</span>`;
       }
     });
   }
@@ -1256,8 +1251,7 @@
   }
 
   function getSongStatusText(songId) {
-    if (!IS_HTTP) return "Sẵn sàng nghe offline trên máy";
-    if (state.cachedSongs.has(songId)) return "Đã lưu offline trên thiết bị";
+    if (!IS_HTTP || state.cachedSongs.has(songId)) return "Sẵn sàng phát offline";
     if (!navigator.onLine) return "Chưa lưu offline — hãy bật mạng để tự động tải";
     return IS_SECURE_SW ? "Đang sẵn sàng phát & tự động lưu offline" : "Đang phát qua Wi-Fi nội bộ";
   }
@@ -1288,11 +1282,10 @@
         <p>Sử dụng đúng 15 bản thu do đơn vị cung cấp theo thứ tự từ bài 1 đến bài 15, kèm lời chuẩn để học tập và sinh hoạt.</p>
       </header>
       <section class="sheet-card">
-        <div class="songs-offline-bar">
-          <span class="songs-offline-info" id="songsOfflineText">Đang kiểm tra bộ nhớ nhạc...</span>
+        <div class="songs-offline-bar" id="songsOfflineBar" style="display:none;">
+          <span class="songs-offline-info" id="songsOfflineText"></span>
           <div style="display:flex;gap:8px;align-items:center;">
-            <button type="button" class="btn btn-green btn-sm" id="dlAllSongsBtn">${I.get("download", 14)} Tải 15 bài offline</button>
-            <button type="button" class="btn btn-outline btn-sm" id="clrSongsBtn" style="display:none;">${I.get("trash", 14)} Xóa</button>
+            <button type="button" class="btn btn-green btn-sm" id="dlAllSongsBtn">${I.get("download", 14)} Tải nốt offline</button>
           </div>
           <div class="songs-dl-progress" id="songsDlBar"><div class="songs-dl-fill" id="songsDlFill"></div></div>
         </div>
@@ -1351,7 +1344,6 @@
     updateSongsOfflineUI();
 
     $("#dlAllSongsBtn").addEventListener("click", () => downloadAllSongs(false));
-    $("#clrSongsBtn").addEventListener("click", clearSongsCache);
     $("#playPauseBtn").addEventListener("click", togglePlay);
     $("#nextSongBtn").addEventListener("click", playNext);
     $("#prevSongBtn").addEventListener("click", playPrev);
@@ -1788,7 +1780,6 @@
     const dl = $("#modalDlAllBtn", box);
     if (dl) {
       dl.addEventListener("click", () => {
-        state.userClearedAudio = false;
         state.syncBarDismissed = false;
         downloadAllMediaAndSongs();
       });
