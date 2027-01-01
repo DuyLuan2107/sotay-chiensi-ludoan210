@@ -1,7 +1,7 @@
 /* =====================================================================
    Service Worker — Sổ tay chiến sĩ số (Lữ đoàn Phòng không 210)
    Lưu trọn bộ lõi, font VN & toàn bộ ảnh ngay lần quét QR đầu tiên:
-   - CORE_CACHE (sotay210-core-v7): lõi giao diện, 14 font VN tự host,
+   - CORE_CACHE (sotay210-core-v8): lõi giao diện, 14 font VN tự host,
      logo, icon tròn nền trong, 2 cờ vector SVG, 7 ảnh biểu trưng/bảng gốc & 12 tờ lịch 2027
      (~3.4 MB) để 100% chữ & ảnh dùng offline ngay kể cả chưa từng mở mục.
    - MEDIA_CACHE (sotay210-media-v1): dự phòng cache động cho ảnh phát sinh.
@@ -9,7 +9,7 @@
      từng bài hoặc trọn bộ, hỗ trợ HTTP 206 Range tua mượt trên Safari iPhone).
    ===================================================================== */
 
-const CORE_CACHE = "sotay210-core-v7";
+const CORE_CACHE = "sotay210-core-v8";
 const MEDIA_CACHE = "sotay210-media-v1";
 const AUDIO_CACHE = "sotay210-audio-v1";
 
@@ -65,13 +65,22 @@ const CORE_ASSETS = [
   "./assets/images/calendar/thang-12.jpg"
 ];
 
+function cleanResponse(res) {
+  if (!res.redirected) return res;
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers: res.headers
+  });
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CORE_CACHE).then((cache) =>
       Promise.all(
         CORE_ASSETS.map((u) =>
           fetch(u, { cache: "no-cache" })
-            .then((r) => (r.ok ? cache.put(u, r) : null))
+            .then((r) => (r.ok ? cache.put(u, cleanResponse(r)) : null))
             .catch(() => null)
         )
       )
@@ -173,12 +182,15 @@ self.addEventListener("fetch", (event) => {
       fetch(req)
         .then((res) => {
           if (res.ok) {
-            const copy = res.clone();
-            caches.open(CORE_CACHE).then((c) => c.put("./index.html", copy));
+            const copyHome = cleanResponse(res.clone());
+            const copyIndex = cleanResponse(res.clone());
+            caches.open(CORE_CACHE).then((c) =>
+              Promise.all([c.put("./", copyHome), c.put("./index.html", copyIndex)])
+            );
           }
           return res;
         })
-        .catch(() => caches.match("./index.html").then((c) => c || caches.match("./")))
+        .catch(() => caches.match("./").then((c) => c || caches.match("./index.html")))
     );
     return;
   }

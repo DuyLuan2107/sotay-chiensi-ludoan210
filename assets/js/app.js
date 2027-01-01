@@ -293,7 +293,7 @@
       return;
     }
     const pct = Math.min(100, Math.round((done / total) * 100));
-    dom.syncBarText.textContent = `Đang tự động lưu offline: ${done}/${total} bài hát...`;
+    dom.syncBarText.textContent = `Đang tải dữ liệu offline: ${pct}% (${done}/${total} bài)`;
     dom.syncBarFill.style.width = `${pct}%`;
     dom.syncBar.classList.add("visible");
   }
@@ -419,7 +419,7 @@
       done++;
       const pct = `${Math.round((done / D.songs.length) * 100)}%`;
       if (fill) fill.style.width = pct;
-      if (btn && !silent) btn.textContent = `Đang tải ${done}/${D.songs.length}...`;
+      if (btn && !silent) btn.textContent = `Đang tải ${pct} (${done}/${D.songs.length})...`;
       updateSyncBar(state.cachedSongs.size, D.songs.length, true);
       updateSongsOfflineUI(true);
       updateOfflineBadge();
@@ -686,7 +686,13 @@
   function goTo(id) {
     if (!D.sections.some((s) => s.id === id)) return;
     state.sectionId = id;
-    if (IS_HTTP && location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
+    if (IS_HTTP) {
+      if (id === "home") {
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      } else if (location.hash !== `#${id}`) {
+        history.replaceState(null, "", `#${id}`);
+      }
+    }
     updateChrome();
     renderCurrent();
     dom.contentScroll.scrollTop = 0;
@@ -1765,7 +1771,7 @@
       const pct = Math.min(100, Math.round((n / total) * 100));
       box.className = "modal-offline-box";
       box.innerHTML = `
-        <div class="modal-offline-head">${I.get("download", 17)} Đang tải trọn bộ về máy: ${n}/${total} bài hát...</div>
+        <div class="modal-offline-head">${I.get("download", 17)} Đang tải dữ liệu offline: ${pct}% (${n}/${total} bài)</div>
         <p class="modal-offline-sub">Chữ, font tiếng Việt, 22 ảnh &amp; 12 tờ lịch 2027 đã lưu sẵn. Vui lòng giữ mạng ít giây để tải nốt nhạc offline.</p>
         <div class="modal-offline-track"><div class="modal-offline-fill" style="width:${pct}%"></div></div>
       `;
