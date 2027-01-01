@@ -792,6 +792,10 @@ p {
 
 .mobile-mini-player.visible { display: flex; }
 
+@media (min-width: 901px) {
+  .mobile-mini-player { display: none !important; }
+}
+
 .mm-play, .mm-next {
   width: 34px;
   height: 34px;
@@ -2759,9 +2763,8 @@ p {
   .hero-band { grid-template-columns: 1fr; padding: 20px 18px; gap: 16px; }
   /* Hide duplicate big QR card on phones since the user likely scanned it already; topbar QR button stays 1 tap away */
   .hero-qr-card { display: none; }
-  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-actions .btn { padding: 0 12px; font-size: 0.84rem; min-height: 42px; }
-  .hero-actions .btn:first-child { grid-column: 1 / -1; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; }
+  .hero-actions .btn { padding: 0 12px; font-size: 0.86rem; min-height: 42px; }
   .cal-img-stage { padding: 4px; }
   .cal-img-stage img { max-height: 60vw; }
 

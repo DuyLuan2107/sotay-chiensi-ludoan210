@@ -242,7 +242,9 @@
     $("#installClose").innerHTML = I.get("x", 18);
     $("#lightboxClose").innerHTML = I.get("x", 20);
     $("#sheetQrBtn").innerHTML = `${I.get("qr", 16)} Mã QR`;
-    $("#sheetInstallBtn").innerHTML = `${I.get("download", 16)} Lưu về máy`;
+    $("#sheetInstallBtn").innerHTML = `${I.get("download", 16)} ${isStandalone() ? "Đã cài app" : "Cài app"}`;
+    const topInstallLbl = $("#topInstallLabel");
+    if (topInstallLbl && isStandalone()) topInstallLbl.textContent = "Đã cài app";
     $("#qrDownloadPngBtn").innerHTML = `${I.get("download", 16)} Tải ảnh QR`;
     $("#qrPrintBtn").innerHTML = `${I.get("printer", 16)} In tờ QR`;
     $("#mobileMiniNextBtn").innerHTML = I.get("skipNext", 16);
@@ -742,8 +744,7 @@
           <p class="hero-motto">“${esc(m.motto12)}”</p>
           <div class="hero-actions">
             <button type="button" class="btn btn-gold" data-jump="tradition">${I.get("award", 16)} Truyền thống Lữ đoàn 210</button>
-            <button type="button" class="btn hero-btn-ghost" data-jump="songs">${I.get("music", 16)} 15 bài hát</button>
-            <button type="button" class="btn hero-btn-ghost" id="heroInstallBtn">${I.get("download", 16)} ${isStandalone() ? "Đã cài" : "Lưu về máy"}</button>
+            <button type="button" class="btn hero-btn-ghost" data-jump="songs">${I.get("music", 16)} 15 bài hát quy định</button>
           </div>
         </div>
         <aside class="hero-qr-card" aria-label="Mã QR quét trên điện thoại">
@@ -785,7 +786,6 @@
     `;
     $$("[data-jump]", dom.pageCard).forEach((b) => b.addEventListener("click", () => goTo(b.dataset.jump)));
     $("#heroQrBtn", dom.pageCard).addEventListener("click", openQrModal);
-    $("#heroInstallBtn", dom.pageCard).addEventListener("click", triggerInstallOrGuide);
   }
 
   function renderSymbols() {

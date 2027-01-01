@@ -138,7 +138,7 @@ window.HANDBOOK_DATA = {
     {
       step: "3",
       title: "Dùng offline không cần mạng",
-      desc: "Tắt 4G/Wi-Fi vẫn xem đủ nội dung và nghe trọn 15 bài. Bấm “Lưu về máy” để gắn biểu tượng ra màn hình chính."
+      desc: "Tắt 4G/Wi-Fi vẫn xem đủ nội dung và nghe trọn 15 bài. Bấm “Cài app” để gắn biểu tượng ra màn hình chính."
     }
   ],
 
