@@ -1783,7 +1783,7 @@
     box.innerHTML = `
       <div class="modal-offline-head">${I.get("download", 17)} Đã lưu chữ, 22 ảnh, 12 lịch &amp; ${n}/${total} bài hát</div>
       <p class="modal-offline-sub" style="margin-bottom:10px;">Bấm 1 lần bên dưới để lưu nốt trọn bộ 15 bài hát về máy (khoảng 24 MB), dùng offline hoàn toàn.</p>
-      <button type="button" class="btn btn-green" style="width:100%;" id="modalDlAllBtn">${I.get("download", 16)} Tải trọn bộ về máy ngay (ảnh + lịch + 15 bài)</button>
+      <button type="button" class="btn btn-green" style="width:100%;" id="modalDlAllBtn">${I.get("download", 16)} Tải trọn bộ (ảnh + lịch + 15 bài)</button>
     `;
     const dl = $("#modalDlAllBtn", box);
     if (dl) {
