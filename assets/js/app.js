@@ -112,12 +112,12 @@
     ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
 
     ctx.fillStyle = "#152742";
-    ctx.font = "bold 30px Georgia, serif";
+    ctx.font = "bold 28px 'Be Vietnam Pro', Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("SỔ TAY CHIẾN SĨ SỐ", canvas.width / 2, 60);
 
     ctx.fillStyle = "#A61C22";
-    ctx.font = "bold 18px Arial, sans-serif";
+    ctx.font = "bold 17px 'Be Vietnam Pro', Arial, sans-serif";
     ctx.fillText(D.meta.unitFull, canvas.width / 2, 90);
 
     ctx.fillStyle = "#152742";
@@ -131,8 +131,8 @@
     }
 
     ctx.fillStyle = "#435066";
-    ctx.font = "15px Arial, sans-serif";
-    const txt = url.length > 52 ? url.slice(0, 50) + "..." : url;
+    ctx.font = "14px 'Be Vietnam Pro', Arial, sans-serif";
+    const txt = url.length > 64 ? url.slice(0, 62) + "..." : url;
     ctx.fillText(txt, canvas.width / 2, canvas.height - 46);
     ctx.fillStyle = "#6A778C";
     ctx.font = "14px Arial, sans-serif";
