@@ -20,7 +20,7 @@ window.HANDBOOK_DATA = {
       "Mô hình ứng dụng công nghệ thông tin, chuyển đổi số trong công tác tuyên huấn. Đầy đủ các nội dung cốt lõi của cuốn sổ tay giấy truyền thống, đồng thời bổ sung các tiện ích trực quan, sinh động nhằm giúp chiến sĩ dễ dàng tra cứu, tiếp cận thông tin và học tập mọi lúc, mọi nơi.",
     // Khi deploy lên Vercel / Cloudflare Pages / GitHub Pages, điền URL cố định vào đây.
     // Để trống ("") thì mã QR sẽ tự lấy đúng địa chỉ đang mở.
-    shareUrl: "https://sotay-ludoan210.vercel.app/",
+    shareUrl: "https://sotay-ludoan210.pages.dev/",
     // Tùy chọn: dán link tải trực tiếp bản nén (.zip) trên GitHub Releases / Google Drive cho máy tính.
     offlineZipUrl: ""
   },
